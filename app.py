@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import pickle
 import re
+from pathlib import Path
 # PLOTLY IMPORT
 
 import plotly.express as px
@@ -27,25 +28,29 @@ st.set_page_config(
 )
 # LOAD MACHINE LEARNING MODELS
 
-tfidf = pickle.load(open("tfidf_vectorizer.pkl", "rb"))
+MODEL_DIR = Path(__file__).resolve().parent
+
+
+def load_pickle(filename):
+    """Load a model artifact stored beside this application."""
+    model_path = MODEL_DIR / filename
+
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Required model file was not found: {filename}"
+        )
+
+    with model_path.open("rb") as model_file:
+        return pickle.load(model_file)
+
+
+tfidf = load_pickle("tfidf_vectorizer.pkl")
 
 models = {
-
-    "Logistic Regression":
-        pickle.load(open("logistic_regression.pkl", "rb")),
-
-    "Support Vector Machine":
-        pickle.load(open("svm.pkl", "rb")),
-
-    "Decision Tree":
-        pickle.load(open("decision_tree.pkl", "rb")),
-
-    "Random Forest":
-        pickle.load(open("random_forest.pkl", "rb")),
-
-    "Naive Bayes":
-        pickle.load(open("naive_bayes.pkl", "rb"))
-
+    "Logistic Regression": load_pickle("logistic_regression.pkl"),
+    "Support Vector Machine": load_pickle("svm.pkl"),
+    "Decision Tree": load_pickle("decision_tree.pkl"),
+    "Naive Bayes": load_pickle("naive_bayes.pkl"),
 }
 # CUSTOM CSS
 
