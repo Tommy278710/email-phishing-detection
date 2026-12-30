@@ -20,8 +20,6 @@ st.set_page_config(
 
     page_title="Email Phishing Detection System",
 
-    page_icon="🛡️",
-
     layout="wide",
 
     initial_sidebar_state="expanded"
@@ -198,11 +196,11 @@ textarea{
 
 with st.sidebar:
 
-    st.markdown("# 🛡️")
+    st.markdown("# ")
 
     st.markdown("## Email Security")
 
-    st.caption("Artificial Intelligence Powered")
+    st.caption("Machine learning based email classification")
 
     st.divider()
 
@@ -223,22 +221,6 @@ with st.sidebar:
             "About",
 
             "Developer"
-
-        ],
-
-        icons=[
-
-            "house-fill",
-
-            "envelope-fill",
-
-            "cpu-fill",
-
-            "bar-chart-fill",
-
-            "info-circle-fill",
-
-            "person-fill"
 
         ],
 
@@ -411,15 +393,15 @@ if selected == "Dashboard":
 
             <h3>System Status</h3>
 
-            🟢 Models Loaded
+             Models Loaded
 
             <br><br>
 
-            🟢 TF-IDF Ready
+             TF-IDF Ready
 
             <br><br>
 
-            🟢 Detection Engine Ready
+             Detection Engine Ready
 
             </div>
             """,
@@ -434,15 +416,15 @@ if selected == "Dashboard":
 
     workflow1, workflow2, workflow3, workflow4, workflow5 = st.columns(5)
 
-    workflow1.info("📂 Upload")
+    workflow1.info(" Upload")
 
-    workflow2.info("👁 Preview")
+    workflow2.info(" Preview")
 
-    workflow3.info("🤖 Select Model")
+    workflow3.info(" Select Model")
 
-    workflow4.info("🔍 Analyze")
+    workflow4.info(" Analyze")
 
-    workflow5.success("📊 Result")
+    workflow5.success(" Result")
 
 # AVAILABLE MODELS
 
@@ -803,7 +785,7 @@ if selected == "Email Analysis":
 
         analyze = st.button(
 
-            "🔍 Analyze Email",
+            " Analyze Email",
 
             use_container_width=True,
 
@@ -833,7 +815,7 @@ if selected == "Email Analysis":
 
                 st.error(
 
-                    "🚨 This email is classified as PHISHING."
+                    " This email is classified as PHISHING."
 
                 )
 
@@ -841,7 +823,7 @@ if selected == "Email Analysis":
 
                 st.success(
 
-                    "✅ This email is classified as LEGITIMATE."
+                    " This email is classified as LEGITIMATE."
 
                 )
 
@@ -854,7 +836,7 @@ if selected == "Email Analysis":
 
             st.divider()
 
-            st.markdown("## 🛡️ Security Analysis Report")
+            st.markdown("##  Security Analysis Report")
 
             # Confidence Score
 
@@ -883,13 +865,13 @@ if selected == "Email Analysis":
 
                     "Prediction",
 
-                    "🚨 Phishing"
+                    " Phishing"
 
                     if prediction == 1
 
                     else
 
-                    "✅ Legitimate"
+                    " Legitimate"
 
                 )
 
@@ -1041,7 +1023,7 @@ URLs Found : {len(urls)}
 
             st.download_button(
 
-                "📥 Download Detection Report",
+                " Download Detection Report",
 
                 report,
 
@@ -1219,7 +1201,7 @@ if selected == "ML Models":
 
             "Status",
 
-            "Loaded ✅"
+            "Loaded "
 
         )
 # MODEL COMPARISON TABLE
@@ -1705,43 +1687,43 @@ both phishing and legitimate emails for machine learning training and testing.
 
     st.markdown("""
 
-1️⃣ Dataset Collection
+1⃣ Dataset Collection
 
-⬇
 
-2️⃣ Dataset Selection
 
-⬇
+2⃣ Dataset Selection
 
-3️⃣ Dataset Combination
 
-⬇
 
-4️⃣ Duplicate Removal
+3⃣ Dataset Combination
 
-⬇
 
-5️⃣ Missing Value Handling
 
-⬇
+4⃣ Duplicate Removal
 
-6️⃣ Feature Selection
 
-⬇
 
-7️⃣ Text Cleaning
+5⃣ Missing Value Handling
 
-⬇
 
-8️⃣ TF-IDF Vectorization
 
-⬇
+6⃣ Feature Selection
 
-9️⃣ Model Training
 
-⬇
 
-🔟 Email Classification
+7⃣ Text Cleaning
+
+
+
+8⃣ TF-IDF Vectorization
+
+
+
+9⃣ Model Training
+
+
+
+ Email Classification
 
 """)
 # TECHNOLOGIES
@@ -1836,17 +1818,17 @@ Security Report
 
     st.success("""
 
-✔ Detect phishing emails automatically.
+ Detect phishing emails automatically.
 
-✔ Reduce email-based cyber threats.
+ Reduce email-based cyber threats.
 
-✔ Compare multiple machine learning algorithms.
+ Compare multiple machine learning algorithms.
 
-✔ Improve email security awareness.
+ Improve email security awareness.
 
-✔ Demonstrate the application of Artificial Intelligence in cybersecurity.
+ Demonstrate the application of Artificial Intelligence in cybersecurity.
 
-✔ Provide an interactive phishing email detection platform.
+ Provide an interactive phishing email detection platform.
 
 """)
 # SYSTEM FEATURES
@@ -1881,7 +1863,7 @@ Security Report
 
     for feature in features:
 
-        st.write("✅", feature)
+        st.write("", feature)
 # DEVELOPER PAGE
 
 if selected == "Developer":
@@ -1913,7 +1895,7 @@ if selected == "Developer":
 
     with left:
 
-        st.markdown("## 👨‍💻 Student Profile")
+        st.markdown("## ‍ Student Profile")
 
         st.info("""
 
@@ -2021,7 +2003,7 @@ Machine Learning
 
         st.metric("Dataset", "157,015+")
 
-        st.metric("Status", "Completed ✅")
+        st.metric("Status", "Completed ")
 
 # SKILLS
 
@@ -2035,15 +2017,15 @@ Machine Learning
 
         st.success("""
 
-✅ Python Programming
+ Python Programming
 
-✅ Machine Learning
+ Machine Learning
 
-✅ Natural Language Processing
+ Natural Language Processing
 
-✅ Data Preprocessing
+ Data Preprocessing
 
-✅ Feature Engineering
+ Feature Engineering
 
 """)
 
@@ -2051,15 +2033,15 @@ Machine Learning
 
         st.success("""
 
-✅ Streamlit Development
+ Streamlit Development
 
-✅ Data Visualization
+ Data Visualization
 
-✅ Model Evaluation
+ Model Evaluation
 
-✅ Email Classification
+ Email Classification
 
-✅ Artificial Intelligence
+ Artificial Intelligence
 
 """)
 # PROJECT ACHIEVEMENTS
@@ -2070,19 +2052,19 @@ Machine Learning
 
     st.write("""
 
-🏆 Successfully trained and evaluated five machine learning algorithms.
+ Successfully trained and evaluated five machine learning algorithms.
 
-🏆 Built a phishing detection system capable of analysing multiple email formats.
+ Built a phishing detection system capable of analysing multiple email formats.
 
-🏆 Developed an interactive web application using Streamlit.
+ Developed an interactive web application using Streamlit.
 
-🏆 Implemented TF-IDF feature extraction for email text processing.
+ Implemented TF-IDF feature extraction for email text processing.
 
-🏆 Generated downloadable phishing detection reports.
+ Generated downloadable phishing detection reports.
 
-🏆 Compared machine learning models using multiple evaluation metrics.
+ Compared machine learning models using multiple evaluation metrics.
 
-🏆 Selected the best-performing model for deployment.
+ Selected the best-performing model for deployment.
 
 """)
 # PROJECT TIMELINE
@@ -2169,6 +2151,6 @@ Artificial Intelligence Technology at Federal Polytechnic Offa.
     st.markdown("---")
 
     st.caption(
-        "© 2026 | Email Phishing Detection System | "
+        " 2026 | Email Phishing Detection System | "
         "Developed by TIAMIYU MUSTAPHA TOMIWA |AI/HND/F24/0064|Supervised BY Mr Saliu O.N | Version 2.0"
     )
