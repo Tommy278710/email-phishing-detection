@@ -1,102 +1,65 @@
-# 🛡️ Email Phishing Detection Using Machine Learning & NLP
+# Email Phishing Detection
 
-An intelligent phishing email detection system that uses **Natural Language Processing (NLP)** and **Machine Learning** to analyze email content and classify messages as either **Phishing** or **Legitimate**.
+A machine learning application that classifies email content as phishing or legitimate. The project uses natural language processing to convert email text into numerical features and compares several classification algorithms.
 
-The project applies text preprocessing and **TF-IDF (Term Frequency–Inverse Document Frequency)** feature extraction to transform email text into numerical features that machine learning algorithms can understand.
+## Overview
 
-The trained models are evaluated using multiple performance metrics, and the best-performing model is integrated into an interactive **Streamlit web application** for real-time prediction.
+Email text is cleaned and transformed with Term Frequency-Inverse Document Frequency (TF-IDF). The resulting feature vectors are used to train and evaluate machine learning classifiers.
 
----
+The selected model is integrated into a Streamlit application for interactive email analysis.
 
-## 🚀 Project Overview
+## Features
 
-Phishing attacks are one of the most common forms of cybercrime, where attackers attempt to deceive users into revealing sensitive information such as passwords, financial details, or personal data.
+- Classifies email content as phishing or legitimate
+- Accepts email text for analysis
+- Uses TF-IDF for text feature extraction
+- Compares multiple machine learning classifiers
+- Displays prediction results and model information
+- Provides a Streamlit interface
 
-This project explores how Artificial Intelligence and Machine Learning can be applied to automatically identify suspicious email messages.
+## Models Evaluated
 
-The system processes the content of an email and predicts whether it is:
+The project includes experiments with:
 
-- 🟢 **Legitimate (Ham)**
-- 🔴 **Phishing**
-
-The goal is to demonstrate how machine learning and NLP techniques can support automated email security and help users identify potentially malicious messages.
-
----
-
-## ✨ Key Features
-
-- 📧 Email text classification
-- 🛡️ Phishing and legitimate email detection
-- 🧠 Natural Language Processing
-- 📊 TF-IDF feature extraction
-- 🤖 Multiple machine learning models
-- 📈 Model performance evaluation
-- 🌍 Support for multilingual and locally relevant email data
-- 🖥️ Interactive Streamlit web application
-- ⚡ Real-time prediction
-- 🔍 Confidence and prediction results
-
----
-
-## 🧠 Technologies Used
-
-### Programming Language
-- Python
-
-### Machine Learning
-- Scikit-learn
-- Random Forest
 - Logistic Regression
+- Support Vector Machine
 - Decision Tree
-- Support Vector Machine (SVM)
-- K-Nearest Neighbors (KNN)
+- Random Forest
+- Naive Bayes
 
-### Natural Language Processing
-- Text preprocessing
-- TF-IDF Vectorization
-- Email text analysis
+The reported evaluation results in the project work are:
 
-### Data Science
+| Model | Accuracy |
+|---|---:|
+| Logistic Regression | 83.80% |
+| Support Vector Machine | 83.42% |
+| Decision Tree | 82.83% |
+| Random Forest | 80.96% |
+| Naive Bayes | 79.06% |
+
+These figures reflect the reported experiment and may vary when the dataset, preprocessing or evaluation split changes.
+
+## Technology
+
+- Python
+- scikit-learn
 - Pandas
 - NumPy
-- Matplotlib
-
-### Deployment
+- TF-IDF
 - Streamlit
 
----
+## Running the Application
 
-## 🔄 System Workflow
+The application is built with Streamlit. To run it, first install the dependencies listed in the repository, then start the Streamlit entry point used by the project.
 
-```text
-Email Dataset
-      │
-      ▼
-Data Collection
-      │
-      ▼
-Data Cleaning
-      │
-      ▼
-Text Preprocessing
-      │
-      ▼
-TF-IDF Feature Extraction
-      │
-      ▼
-Train Machine Learning Models
-      │
-      ▼
-Model Evaluation
-      │
-      ▼
-Select Best Performing Model
-      │
-      ▼
-Deploy with Streamlit
-      │
-      ▼
-User Enters Email
-      │
-      ▼
-Phishing / Legitimate Prediction# email-phishing-detection
+Repository URL: https://github.com/Tommy278710/email-phishing-detection
+
+Check the repository files for the application entry point and dependency instructions before running it.
+
+## Scope and Limitations
+
+This project focuses on email content classification. It is an educational machine learning application and should be used as an aid rather than as the sole basis for security decisions.
+
+## Author
+
+Mustapha Tiamiyu
