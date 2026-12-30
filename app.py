@@ -843,23 +843,21 @@ if selected == "Email Analysis":
 
             st.markdown("##  Security Analysis Report")
 
-            # Confidence Score
-
+            # Report probabilities only when the model provides them.
             confidence = None
+            decision_margin = None
 
             if hasattr(model, "predict_proba"):
-
-                confidence = model.predict_proba(vector).max()
-
+                confidence = float(model.predict_proba(vector).max())
             elif hasattr(model, "decision_function"):
+                decision_margin = float(model.decision_function(vector)[0])
 
-                score = abs(model.decision_function(vector)[0])
-
-                confidence = min(score / 5, 1)
-
+            if confidence is not None:
+                confidence_display = f"{confidence * 100:.2f}%"
+            elif decision_margin is not None:
+                confidence_display = f"Decision margin: {decision_margin:.3f}"
             else:
-
-                confidence = 0.80
+                confidence_display = "Not available"
 # RESULT CARDS
 
             card1, card2, card3 = st.columns(3)
@@ -882,13 +880,12 @@ if selected == "Email Analysis":
 
             with card2:
 
-                st.metric(
-
-                    "Confidence",
-
-                    f"{confidence*100:.2f}%"
-
-                )
+                if confidence is not None:
+                    st.metric("Model confidence", f"{confidence * 100:.2f}%")
+                elif decision_margin is not None:
+                    st.metric("Decision margin", f"{decision_margin:.3f}")
+                else:
+                    st.metric("Model confidence", "Not available")
 
             with card3:
 
@@ -910,9 +907,14 @@ if selected == "Email Analysis":
 
 # CONFIDENCE BAR
 
-            st.write("### Confidence Level")
-
-            st.progress(float(confidence))
+            if confidence is not None:
+                st.write("### Model Confidence")
+                st.progress(confidence)
+            else:
+                st.caption(
+                    "This classifier does not provide calibrated probabilities. "
+                    "The decision margin is shown instead."
+                )
 
 # SUSPICIOUS KEYWORDS
 
@@ -996,7 +998,7 @@ Prediction
 
 Confidence
 
-{confidence*100:.2f}%
+{confidence_display}
 
 Threat Level
 
