@@ -1902,7 +1902,7 @@ if selected == "Developer":
 
     with left:
 
-        st.markdown("## ‍ Student Profile")
+        st.markdown("##  Student Profile")
 
         st.info("""
 
