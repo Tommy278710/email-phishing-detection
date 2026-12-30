@@ -1,15 +1,11 @@
-# ==========================================================
 # IMPORTS
-# ==========================================================
 
 import streamlit as st
 import pandas as pd
 import numpy as np
 import pickle
 import re
-# ==========================================================
 # PLOTLY IMPORT
-# ==========================================================
 
 import plotly.express as px
 
@@ -18,9 +14,7 @@ import PyPDF2
 
 from streamlit_option_menu import option_menu
 
-# ==========================================================
 # PAGE CONFIGURATION
-# ==========================================================
 
 st.set_page_config(
 
@@ -33,9 +27,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 
 )
-# ==========================================================
 # LOAD MACHINE LEARNING MODELS
-# ==========================================================
 
 tfidf = pickle.load(open("tfidf_vectorizer.pkl", "rb"))
 
@@ -57,17 +49,13 @@ models = {
         pickle.load(open("naive_bayes.pkl", "rb"))
 
 }
-# ==========================================================
 # CUSTOM CSS
-# ==========================================================
 
 st.markdown("""
 
 <style>
 
-/* ============================= */
 /* Main Background */
-/* ============================= */
 
 .stApp{
 
@@ -77,9 +65,7 @@ st.markdown("""
 
 }
 
-/* ============================= */
 /* Sidebar */
-/* ============================= */
 
 section[data-testid="stSidebar"]{
 
@@ -89,9 +75,7 @@ section[data-testid="stSidebar"]{
 
 }
 
-/* ============================= */
 /* Headers */
-/* ============================= */
 
 .main-title{
 
@@ -115,9 +99,7 @@ section[data-testid="stSidebar"]{
 
 }
 
-/* ============================= */
 /* Cards */
-/* ============================= */
 
 .card{
 
@@ -131,9 +113,7 @@ section[data-testid="stSidebar"]{
 
 }
 
-/* ============================= */
 /* Metrics */
-/* ============================= */
 
 [data-testid="metric-container"]{
 
@@ -147,9 +127,7 @@ section[data-testid="stSidebar"]{
 
 }
 
-/* ============================= */
 /* Buttons */
-/* ============================= */
 
 .stButton button{
 
@@ -177,9 +155,7 @@ section[data-testid="stSidebar"]{
 
 }
 
-/* ============================= */
 /* Text Area */
-/* ============================= */
 
 textarea{
 
@@ -189,9 +165,7 @@ textarea{
 
 }
 
-/* ============================= */
 /* Select Box */
-/* ============================= */
 
 .stSelectbox{
 
@@ -199,9 +173,7 @@ textarea{
 
 }
 
-/* ============================= */
 /* Expander */
-/* ============================= */
 
 .streamlit-expanderHeader{
 
@@ -209,9 +181,7 @@ textarea{
 
 }
 
-/* ============================= */
 /* Footer */
-/* ============================= */
 
 .footer{
 
@@ -224,9 +194,7 @@ textarea{
 </style>
 
 """, unsafe_allow_html=True)
-# ==========================================================
 # SIDEBAR
-# ==========================================================
 
 with st.sidebar:
 
@@ -338,9 +306,7 @@ with st.sidebar:
 
     st.write("Federal Polytechnic Offa")
 
-    # ==========================================================
 # DASHBOARD PAGE
-# ==========================================================
 
 if selected == "Dashboard":
 
@@ -363,9 +329,7 @@ if selected == "Dashboard":
     )
 
     st.write("")
-    # ==========================================================
 # DASHBOARD METRICS
-# ==========================================================
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -409,9 +373,7 @@ if selected == "Dashboard":
 
         )
 
-        # ==========================================================
 # SYSTEM OVERVIEW
-# ==========================================================
 
     st.write("")
 
@@ -464,9 +426,7 @@ if selected == "Dashboard":
             unsafe_allow_html=True
         )
 
-        # ==========================================================
 # QUICK WORKFLOW
-# ==========================================================
 
     st.write("")
 
@@ -484,9 +444,7 @@ if selected == "Dashboard":
 
     workflow5.success("📊 Result")
 
-    # ==========================================================
 # AVAILABLE MODELS
-# ==========================================================
 
     st.write("")
 
@@ -534,9 +492,7 @@ if selected == "Dashboard":
 
     )
 
-    # ==========================================================
 # DASHBOARD FOOTER
-# ==========================================================
 
     st.write("")
 
@@ -554,9 +510,7 @@ if selected == "Dashboard":
         """,
         unsafe_allow_html=True
     )
-# ==========================================================
 # EMAIL ANALYSIS PAGE
-# ==========================================================
 
 if selected == "Email Analysis":
 
@@ -582,9 +536,7 @@ if selected == "Email Analysis":
 
     st.divider()
 
-# ==========================================================
 # EMAIL INPUT METHOD
-# ==========================================================
 
     input_method = st.radio(
 
@@ -610,9 +562,7 @@ if selected == "Email Analysis":
 
     email_text = ""
 
-# ==========================================================
 # EMAIL INPUT
-# ==========================================================
 
     if input_method == "Paste Email":
 
@@ -704,9 +654,7 @@ if selected == "Email Analysis":
 
             )
 
-            # ==========================================================
 # EMAIL PREVIEW
-# ==========================================================
 
     if email_text:
 
@@ -726,9 +674,7 @@ if selected == "Email Analysis":
 
         )
 
-        # ==========================================================
 # EMAIL STATISTICS
-# ==========================================================
 
         urls = re.findall(
 
@@ -767,9 +713,7 @@ if selected == "Email Analysis":
             len(urls)
 
         )
-        # ==========================================================
 # MODEL SELECTION
-# ==========================================================
 
         st.divider()
 
@@ -780,9 +724,7 @@ if selected == "Email Analysis":
             list(models.keys())
 
         )
-        # ==========================================================
 # MODEL INFORMATION
-# ==========================================================
 
         model_information = {
 
@@ -857,9 +799,7 @@ if selected == "Email Analysis":
                 model_information[selected_model]["Accuracy"]
 
             )
-            # ==========================================================
 # ANALYZE BUTTON
-# ==========================================================
 
         analyze = st.button(
 
@@ -871,9 +811,7 @@ if selected == "Email Analysis":
 
         )
 
-# ==========================================================
 # START PREDICTION
-# ==========================================================
 
         if analyze:
 
@@ -912,17 +850,13 @@ if selected == "Email Analysis":
                 f"Prediction performed using **{selected_model}**."
 
             )        
-# ==========================================================
 # ADVANCED SECURITY ANALYSIS
-# ==========================================================
 
             st.divider()
 
             st.markdown("## 🛡️ Security Analysis Report")
 
-            # ---------------------------------------
             # Confidence Score
-            # ---------------------------------------
 
             confidence = None
 
@@ -939,9 +873,7 @@ if selected == "Email Analysis":
             else:
 
                 confidence = 0.80
-                # ==========================================================
 # RESULT CARDS
-# ==========================================================
 
             card1, card2, card3 = st.columns(3)
 
@@ -989,21 +921,15 @@ if selected == "Email Analysis":
 
                 )
 
-# ==========================================================
 # CONFIDENCE BAR
-# ==========================================================
 
             st.write("### Confidence Level")
 
             st.progress(float(confidence))
 
-# ==========================================================
 # SUSPICIOUS KEYWORDS
-# ==========================================================
 
-# ==========================================================
 # SECURITY METRICS
-# ==========================================================
 
             st.divider()
 
@@ -1029,13 +955,9 @@ if selected == "Email Analysis":
 
             )
 
-# ==========================================================
 # DETECTED KEYWORDS
-# ==========================================================
                 
-# ==========================================================
 # SECURITY RECOMMENDATIONS
-# ==========================================================
 
             st.divider()
 
@@ -1071,9 +993,7 @@ Scan downloaded attachments before opening.
 
 """)
 
-# ==========================================================
 # DETECTION SUMMARY
-# ==========================================================
 
             st.divider()
 
@@ -1097,9 +1017,7 @@ Threat Level
 
 """)
 
-# ==========================================================
 # DOWNLOAD REPORT
-# ==========================================================
 
             report = f"""
 
@@ -1133,9 +1051,7 @@ URLs Found : {len(urls)}
 
             )
 
-            # ==========================================================
 # MACHINE LEARNING MODELS PAGE
-# ==========================================================
 
 if selected == "ML Models":
 
@@ -1163,9 +1079,7 @@ if selected == "ML Models":
 
     st.divider()
 
-    # ==========================================================
 # MODEL INFORMATION DATABASE
-# ==========================================================
 
     model_database = {
 
@@ -1250,9 +1164,7 @@ if selected == "ML Models":
         }
 
     }
-    # ==========================================================
 # SELECT MODEL
-# ==========================================================
 
     chosen_model = st.selectbox(
 
@@ -1261,9 +1173,7 @@ if selected == "ML Models":
         list(model_database.keys())
 
     )
-    # ==========================================================
 # MODEL DETAILS
-# ==========================================================
 
     info = model_database[chosen_model]
 
@@ -1312,9 +1222,7 @@ if selected == "ML Models":
             "Loaded ✅"
 
         )
-        # ==========================================================
 # MODEL COMPARISON TABLE
-# ==========================================================
 
     st.divider()
 
@@ -1375,9 +1283,7 @@ if selected == "ML Models":
         use_container_width=True
 
     )
-    # ==========================================================
 # BEST MODEL
-# ==========================================================
 
     st.divider()
 
@@ -1394,9 +1300,7 @@ Reason:
 The Logistic Regression model achieved the highest overall accuracy on the phishing email dataset while maintaining a strong balance between precision, recall, and F1-score. Its performance demonstrates that linear models remain highly effective for TF-IDF text classification tasks.
 
 """)
-    # ==========================================================
 # WHY FIVE MODELS?
-# ==========================================================
 
     with st.expander("Why were five models evaluated?", expanded=False):
 
@@ -1418,9 +1322,7 @@ In this project, five algorithms were trained and evaluated before selecting the
 
 """)
 
-        # ==========================================================
 # PERFORMANCE EVALUATION PAGE
-# ==========================================================
 
 if selected == "Performance":
 
@@ -1448,9 +1350,7 @@ if selected == "Performance":
 
     st.divider()
             
-# ==========================================================
 # PERFORMANCE DATA
-# ==========================================================
 
     performance_df = pd.DataFrame({
 
@@ -1495,9 +1395,7 @@ if selected == "Performance":
         ]
 
     })
-    # ==========================================================
 # PERFORMANCE SUMMARY
-# ==========================================================
 
     c1, c2, c3, c4 = st.columns(4)
 
@@ -1513,9 +1411,7 @@ if selected == "Performance":
     with c4:
         st.metric("Vectorization", "TF-IDF")
 
-        # ==========================================================
 # PERFORMANCE TABLE
-# ==========================================================
 
     st.divider()
 
@@ -1530,9 +1426,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # ACCURACY CHART
-# ==========================================================
 
     fig_accuracy = px.bar(
 
@@ -1563,9 +1457,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # PRECISION CHART
-# ==========================================================
 
     fig_precision = px.bar(
 
@@ -1596,9 +1488,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # RECALL CHART
-# ==========================================================
 
     fig_recall = px.bar(
 
@@ -1629,9 +1519,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # F1 SCORE CHART
-# ==========================================================
 
     fig_f1 = px.bar(
 
@@ -1662,9 +1550,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # MODEL RANKING
-# ==========================================================
 
     st.divider()
 
@@ -1697,9 +1583,7 @@ if selected == "Performance":
         use_container_width=True
 
     )
-    # ==========================================================
 # PERFORMANCE CONCLUSION
-# ==========================================================
 
     st.success("""
 
@@ -1715,9 +1599,7 @@ Based on these results, Logistic Regression was selected as the final model
 for deployment in the phishing email detection system.
 
 """)
-    # ==========================================================
 # ABOUT PROJECT PAGE
-# ==========================================================
 
 if selected == "About":
 
@@ -1744,9 +1626,7 @@ if selected == "About":
     )
 
     st.divider()
-    # ==========================================================
 # PROJECT OVERVIEW
-# ==========================================================
 
     st.subheader("Project Overview")
 
@@ -1764,9 +1644,7 @@ The application also allows users to compare multiple algorithms,
 analyse uploaded email files and generate phishing detection reports.
 
 """)
-    # ==========================================================
 # DATASET INFORMATION
-# ==========================================================
 
     st.subheader("Dataset Information")
 
@@ -1787,9 +1665,7 @@ analyse uploaded email files and generate phishing detection reports.
         st.metric("Classes", "Phishing & Legitimate")
 
         st.metric("Language", "English")
-        # ==========================================================
 # DATASET DESCRIPTION
-# ==========================================================
 
     st.markdown("### Dataset Preparation")
 
@@ -1823,9 +1699,7 @@ The final dataset contained more than **157,015 email records**, consisting of
 both phishing and legitimate emails for machine learning training and testing.
 
 """)
-    # ==========================================================
 # DATA PREPROCESSING
-# ==========================================================
 
     st.subheader("Data Preprocessing Pipeline")
 
@@ -1870,9 +1744,7 @@ both phishing and legitimate emails for machine learning training and testing.
 🔟 Email Classification
 
 """)
-    # ==========================================================
 # TECHNOLOGIES
-# ==========================================================
 
     st.subheader("Technologies Used")
 
@@ -1929,9 +1801,7 @@ both phishing and legitimate emails for machine learning training and testing.
         use_container_width=True
 
     )
-    # ==========================================================
 # MACHINE LEARNING PIPELINE
-# ==========================================================
 
     st.subheader("Machine Learning Workflow")
 
@@ -1960,9 +1830,7 @@ Prediction
 Security Report
 
 """)
-    # ==========================================================
 # PROJECT OBJECTIVES
-# ==========================================================
 
     st.subheader("Project Objectives")
 
@@ -1981,9 +1849,7 @@ Security Report
 ✔ Provide an interactive phishing email detection platform.
 
 """)
-    # ==========================================================
 # SYSTEM FEATURES
-# ==========================================================
 
     st.subheader("System Features")
 
@@ -2016,9 +1882,7 @@ Security Report
     for feature in features:
 
         st.write("✅", feature)
-# ==========================================================
 # DEVELOPER PAGE
-# ==========================================================
 
 if selected == "Developer":
 
@@ -2043,9 +1907,7 @@ if selected == "Developer":
     st.write("Information about the developer and project.")
 
     st.divider()
-    # ==========================================================
 # DEVELOPER PROFILE
-# ==========================================================
 
     left, right = st.columns([2,1])
 
@@ -2095,9 +1957,7 @@ Natural Language Processing and
 Machine Learning
 
 """)
-        # ==========================================================
 # PROJECT INFORMATION
-# ==========================================================
 
     st.divider()
 
@@ -2163,9 +2023,7 @@ Machine Learning
 
         st.metric("Status", "Completed ✅")
 
-        # ==========================================================
 # SKILLS
-# ==========================================================
 
     st.divider()
 
@@ -2204,9 +2062,7 @@ Machine Learning
 ✅ Artificial Intelligence
 
 """)
-        # ==========================================================
 # PROJECT ACHIEVEMENTS
-# ==========================================================
 
     st.divider()
 
@@ -2229,9 +2085,7 @@ Machine Learning
 🏆 Selected the best-performing model for deployment.
 
 """)
-    # ==========================================================
 # PROJECT TIMELINE
-# ==========================================================
 
     st.divider()
 
@@ -2278,9 +2132,7 @@ Testing
 Deployment
 
 """)
-    # ==========================================================
 # APPLICATION STATISTICS
-# ==========================================================
 
     st.divider()
 
@@ -2297,9 +2149,7 @@ Deployment
 
     with d:
         st.metric("Version", "2.0")
-        # ==========================================================
 # ACKNOWLEDGEMENT
-# ==========================================================
 
     st.divider()
 
@@ -2314,9 +2164,7 @@ It was developed as part of the Higher National Diploma (HND) programme in
 Artificial Intelligence Technology at Federal Polytechnic Offa.
 
 """)
-    # ==========================================================
 # FOOTER
-# ==========================================================
 
     st.markdown("---")
 
