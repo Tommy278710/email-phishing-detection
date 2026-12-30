@@ -1,33 +1,26 @@
 # Email Phishing Detection
 
-A machine learning application that classifies email content as phishing or legitimate. The project uses natural language processing to convert email text into numerical features and compares several classification algorithms.
+A Streamlit application that classifies email content as phishing or legitimate. The project uses TF-IDF text features and compares several traditional machine learning classifiers.
 
-## Overview
+## How It Works
 
-Email text is cleaned and transformed with Term Frequency-Inverse Document Frequency (TF-IDF). The resulting feature vectors are used to train and evaluate machine learning classifiers.
-
-The selected model is integrated into a Streamlit application for interactive email analysis.
+1. The email text is cleaned and normalized.
+2. TF-IDF converts the text into numerical features.
+3. A trained classifier predicts whether the email is phishing or legitimate.
+4. The application displays the prediction and supporting inspection details.
 
 ## Features
 
-- Classifies email content as phishing or legitimate
-- Accepts email text for analysis
-- Uses TF-IDF for text feature extraction
-- Compares multiple machine learning classifiers
-- Displays prediction results and model information
-- Provides a Streamlit interface
+- Paste email text or upload supported document formats
+- Extract readable text from TXT, PDF, DOCX and EML files
+- Classify email content
+- Inspect links and selected suspicious terms
+- Compare model performance
+- Review the prediction and export a report
 
 ## Models Evaluated
 
-The project includes experiments with:
-
-- Logistic Regression
-- Support Vector Machine
-- Decision Tree
-- Random Forest
-- Naive Bayes
-
-The reported evaluation results in the project work are:
+The project experiment compared five classifiers:
 
 | Model | Accuracy |
 |---|---:|
@@ -37,28 +30,51 @@ The reported evaluation results in the project work are:
 | Random Forest | 80.96% |
 | Naive Bayes | 79.06% |
 
-These figures reflect the reported experiment and may vary when the dataset, preprocessing or evaluation split changes.
+These figures are the reported results from the project evaluation. They depend on the dataset and evaluation procedure.
+
+Four model artifacts are currently included and loaded by the application: Logistic Regression, Support Vector Machine, Decision Tree and Naive Bayes. The Random Forest result remains in the experiment comparison, but its saved model file is not present in this repository.
 
 ## Technology
 
 - Python
-- scikit-learn
-- Pandas
-- NumPy
-- TF-IDF
 - Streamlit
+- scikit-learn
+- Pandas and NumPy
+- TF-IDF
+- PyPDF2 and python-docx
+- Plotly
 
-## Running the Application
+## Setup
 
-The application is built with Streamlit. To run it, first install the dependencies listed in the repository, then start the Streamlit entry point used by the project.
+Use Python 3.11 with the pinned dependencies in `requirements.txt`.
 
-Repository URL: https://github.com/Tommy278710/email-phishing-detection
+```bash
+python -m venv .venv
+```
 
-Check the repository files for the application entry point and dependency instructions before running it.
+On Windows:
 
-## Scope and Limitations
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-This project focuses on email content classification. It is an educational machine learning application and should be used as an aid rather than as the sole basis for security decisions.
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Run the command from the repository root, where `app.py` and the model files are stored.
+
+## Limitations
+
+The classifier examines the email text provided to it. It does not inspect the sender's infrastructure, authenticate domains or guarantee that a message is safe. Treat its output as an indicator for further review, not as a final security decision.
+
+The reported accuracy is not a substitute for checking precision, recall, F1 score, class balance and performance on data that was not used during training.
 
 ## Author
 
