@@ -1018,7 +1018,7 @@ Prediction : {"Phishing" if prediction == 1 else "Legitimate"}
 
 Threat Level : {threat}
 
-Confidence : {confidence*100:.2f}%
+Confidence : {confidence_display}
 
 Model : {selected_model}
 
